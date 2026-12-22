@@ -1,32 +1,30 @@
 <?php
 /**
  * Plugin Name: Draggable Content
- * Description: A block for displaying a draggable content."
- * Version: 1.0.0
+ * Description: A block for displaying a draggable content.
+ * Version: 1.1.0
+ * Requires at least: 6.7
+ * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
- * Text Domain: b-blocks
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ * Text Domain: draggable-content
  */
 
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-// Constant
-define( 'DRGABL_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.0' );
-define( 'DRGABL_DIR_URL', plugin_dir_url( __FILE__ ) );
-define( 'DRGABL_DIR_PATH', plugin_dir_path( __FILE__ ) );
-
-if( !class_exists( 'DRGABLPlugin' ) ){
-	class DRGABLPlugin{
-		function __construct(){
-			add_action( 'init', [ $this, 'onInit' ] );
-		}
-
-		function onInit(){
-			register_block_type( __DIR__ . '/build' );
-		}
+class DRGABLPlugin{
+	function __construct(){
+		add_action( 'init', [ $this, 'onInit' ] );
 	}
-	new DRGABLPlugin();
+
+	function onInit(){
+		register_block_type( __DIR__ . '/build' );
+
+		// Core registers block.json scripts without a path, so the plugin's own language files need this.
+		wp_set_script_translations( 'b-blocks-draggable-editor-script', 'draggable-content', plugin_dir_path( __FILE__ ) . 'languages' );
+	}
 }
+new DRGABLPlugin();

@@ -3,9 +3,9 @@ $primaryColor: #4527a4;
 .wp-block-b-blocks-draggable {
 	box-sizing: border-box;
 
-	// * {
-	// 	box-sizing: border-box;
-	// }
+	*{
+		box-sizing: border-box;
+	}
 
 	// .bBlocksBlockName {
 	// 	display: inline-block;
@@ -25,6 +25,7 @@ $primaryColor: #4527a4;
 		left: 10px;
 		z-index: 9999999;
 		width: 320px;
+		border-radius: 24px;
 		// transform: translate(-50%, -50%);
 	}
 
@@ -32,9 +33,12 @@ $primaryColor: #4527a4;
 		// border-radius: 1.5rem;
 		overflow: hidden;
 		position: relative;
-		background: linear-gradient(to bottom, #2563eb, #7c3aed);
-		color: white;
+
 		// padding: 1.5rem;
+		.drgable-main-content {
+			background: linear-gradient(to bottom, #2563eb, #7c3aed);
+			color: white;
+		}
 	}
 
 	.drgable-badge {
@@ -46,6 +50,7 @@ $primaryColor: #4527a4;
 		background-color: black;
 		padding: 15px 0;
 		cursor: move;
+		touch-action: none;
 		overflow: hidden;
 		box-sizing: border-box;
 	}
@@ -80,7 +85,19 @@ $primaryColor: #4527a4;
 	}
 
 	.drgable-main-content {
-		// margin-top: 5rem;
+		// Keeps the first and last margins of the content inside the background
+		display: flow-root;
+
+		// Players are often wider than the card
+		.wp-video,
+		video,
+		iframe {
+			max-width: 100%;
+		}
+
+		video {
+			height: auto;
+		}
 	}
 
 	.drgable-title {
@@ -105,12 +122,6 @@ $primaryColor: #4527a4;
 		gap: 0.5rem;
 	}
 
-	.drgable-feature-icon {
-		color: #4AFF32;
-		fill: #4AFF32;
-		width: 1.5rem;
-		height: 1.5rem;
-	}
 
 	.drgable-feature-text {
 		font-size: 1.25rem;

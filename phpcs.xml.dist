@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<ruleset name="Draggable Content">
+	<description>Security, WordPress API, translation and prefix rules, and PHP 7.4+ compatibility. Formatting is not checked.</description>
+
+	<!-- build/render.php is a copy of src/render.php -->
+	<file>draggable-content.php</file>
+	<file>src</file>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="6.7"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB"/>
+	<rule ref="WordPress.WP"/>
+	<rule ref="WordPress.PHP">
+		<!-- Deprecated in WPCS; PHPCompatibilityWP covers it -->
+		<exclude name="WordPress.PHP.POSIXFunctions"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="draggable-content"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="drgabl"/>
+			</property>
+		</properties>
+	</rule>
+	<!-- WordPress includes render.php inside a function, so its variables are not global -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>src/render\.php</exclude-pattern>
+	</rule>
+
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>

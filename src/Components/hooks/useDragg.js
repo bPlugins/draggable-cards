@@ -1,131 +1,87 @@
-import { useCallback, useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from 'react';
 
-export const useDrag = ({ ref, calculateFor = "topLeft" }) => {
-    const [finalPosition, setFinalPosition] = useState({ x: 0, y: 0 });
-    const dragInfoRef = useRef(null);
-    const isDraggingRef = useRef(false);
+const defaultPosition = { x: 40, y: 35 };
 
-    const updateFinalPosition = useCallback(
-        (width, height, x, y) => {
-            if (calculateFor === "bottomRight") {
-                setFinalPosition({
-                    x: Math.max(
-                        Math.min(
-                            window.innerWidth - width,
-                            window.innerWidth - (x + width)
-                        ),
-                        0
-                    ),
-                    y: Math.max(
-                        Math.min(
-                            window.innerHeight - height,
-                            window.innerHeight - (y + height)
-                        ),
-                        0
-                    )
-                });
-            } else {
-                setFinalPosition({
-                    x: Math.min(Math.max(0, x), window.innerWidth - width),
-                    y: Math.min(Math.max(0, y), window.innerHeight - height)
-                });
-            }
-        },
-        [calculateFor]
-    );
+// Drags a position: fixed element. The position is a percentage of the viewport.
+// Pointer capture sends every move/up event to the element itself, so the drag also ends
+// inside the editor iframe and when the pointer is released outside the window.
+export const useDrag = ({ savedPosition = defaultPosition, onDragEnd }) => {
+	const [position, setPosition] = useState(savedPosition);
+	const [isDragging, setIsDragging] = useState(false);
+	const dragRef = useRef(null);
 
-    const handleMouseUp = useCallback((evt) => {
-        evt.preventDefault();
-        isDraggingRef.current = false;
-        dragInfoRef.current = null;
-    }, []);
+	useEffect(() => {
+		setPosition(savedPosition);
+	}, [savedPosition.x, savedPosition.y]);
 
-    const handleMouseDown = useCallback((evt) => {
-        evt.preventDefault();
-        const { current: draggableElement } = ref;
+	const onPointerDown = (e) => {
+		if (e.button !== 0 || !e.isPrimary) return;
 
-        if (!draggableElement) {
-            return;
-        }
+		// Keep links, buttons, fields and media players inside the content usable.
+		if (e.target.closest('a, button, input, select, textarea, label, video, audio, .mejs-container')) return;
 
-        const { clientX, clientY } = evt;
-        const { top, left, width, height } = draggableElement.getBoundingClientRect();
+		// On touch screens only the badge drags, so the page can still be scrolled from the content.
+		if (e.pointerType === 'touch' && !e.target.closest('.drgable-badge')) return;
 
-        isDraggingRef.current = true;
-        dragInfoRef.current = {
-            startX: clientX,
-            startY: clientY,
-            top,
-            left,
-            width,
-            height
-        };
-    }, [ref]);
+		const el = e.currentTarget;
+		// The editor canvas is an iframe, so measure the document the element is in.
+		const { clientWidth, clientHeight } = el.ownerDocument.documentElement;
 
-    const handleMouseMove = useCallback(
-        (evt) => {
-            if (!isDraggingRef.current || !dragInfoRef.current) return;
+		el.setPointerCapture(e.pointerId);
+		dragRef.current = {
+			pointerId: e.pointerId,
+			startX: e.clientX,
+			startY: e.clientY,
+			start: position,
+			last: null,
+			viewWidth: clientWidth,
+			viewHeight: clientHeight,
+			maxX: Math.max(0, 100 - (el.offsetWidth / clientWidth) * 100),
+			maxY: Math.max(0, 100 - (el.offsetHeight / clientHeight) * 100)
+		};
+		setIsDragging(true);
+	};
 
-            evt.preventDefault();
+	const onPointerMove = (e) => {
+		const drag = dragRef.current;
+		if (!drag || drag.pointerId !== e.pointerId) return;
+		if (!drag.last && e.clientX === drag.startX && e.clientY === drag.startY) return;
 
-            // Check if mouse is still within the viewport
-            if (
-                evt.clientX < 0 ||
-                evt.clientX > window.innerWidth ||
-                evt.clientY < 0 ||
-                evt.clientY > window.innerHeight
-            ) {
-                isDraggingRef.current = false;
-                return;
-            }
+		const x = drag.start.x + ((e.clientX - drag.startX) / drag.viewWidth) * 100;
+		const y = drag.start.y + ((e.clientY - drag.startY) / drag.viewHeight) * 100;
 
-            const { clientX, clientY } = evt;
-            const { startX, startY, top, left, width, height } = dragInfoRef.current;
+		drag.last = {
+			x: Math.min(Math.max(0, x), drag.maxX),
+			y: Math.min(Math.max(0, y), drag.maxY)
+		};
+		setPosition(drag.last);
+	};
 
-            const position = {
-                x: startX - clientX,
-                y: startY - clientY
-            };
+	// Runs on release, on cancel and when the capture is lost. Only the first one counts.
+	const endDrag = (e) => {
+		const drag = dragRef.current;
+		if (!drag || drag.pointerId !== e.pointerId) return;
 
-            updateFinalPosition(width, height, left - position.x, top - position.y);
-        },
-        [updateFinalPosition]
-    );
+		dragRef.current = null;
+		setIsDragging(false);
+		if (drag.last) onDragEnd?.(drag.last);
+	};
 
-    const recalculate = useCallback((width, height) => {
-        const { current: draggableElement } = ref;
-        if (!draggableElement) return;
+	// Stops text selection and the browser's own image dragging.
+	const onMouseDown = (e) => {
+		if (dragRef.current) e.preventDefault();
+	};
 
-        const {
-            top,
-            left,
-            width: boundingWidth,
-            height: boundingHeight
-        } = draggableElement.getBoundingClientRect();
-
-        updateFinalPosition(
-            width ?? boundingWidth,
-            height ?? boundingHeight,
-            left,
-            top
-        );
-    }, [ref, updateFinalPosition]);
-
-    useEffect(() => {
-        document.addEventListener("mousemove", handleMouseMove);
-        document.addEventListener("mouseup", handleMouseUp);
-
-        return () => {
-            document.removeEventListener("mousemove", handleMouseMove);
-            document.removeEventListener("mouseup", handleMouseUp);
-        };
-    }, [handleMouseMove, handleMouseUp]);
-
-    return {
-        position: finalPosition,
-        handleMouseDown,
-        recalculate,
-        handleMouseUp,
-        isDragging: isDraggingRef.current
-    };
+	return {
+		position,
+		isDragging,
+		dragProps: {
+			onPointerDown,
+			onPointerMove,
+			onPointerUp: endDrag,
+			onPointerCancel: endDrag,
+			onLostPointerCapture: endDrag,
+			onMouseDown
+		}
+	};
 };

@@ -1,52 +1,56 @@
-import { PanelBody, __experimentalUnitControl as UnitControl, __experimentalBorderBoxControl as BorderBoxControl, RangeControl } from "@wordpress/components";
+import { PanelBody, __experimentalUnitControl as UnitControl, __experimentalBorderBoxControl as BorderBoxControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { Background, BoxControl, ShadowControl, Label } from "../../../../../../bpl-tools/Components";
+import { Background, BoxControl, Device, ColorControl } from "../../../../../../bpl-tools/Components";
+import { withSelect } from "@wordpress/data";
+import { Flex } from "@wordpress/components";
 
 const Style = props => {
-    const { attributes, setAttributes } = props;
-    const { badge, body, container } = attributes;
+    const { attributes, setAttributes, updateObj ,device } = props;
+    const { badge, body } = attributes;
     return <>
-        <PanelBody className="bPlPanelBody" title={__("Container", "b-blocks")} initialOpen={true}>
+        <PanelBody className="bPlPanelBody" title={__("Body", "draggable-content")} initialOpen={true}>
+            <UnitControl label={<Flex>Width <Device /></Flex>} labelPosition="edge" value={body?.[device]?.width} onChange={value =>updateObj('body',value,device,'width')} />
             
-            <UnitControl label={__("Width", 'b-blocks')} labelPosition="edge" value={body.width} onChange={value => setAttributes({ body: { ...body, width: value } })} />
-            
-            <UnitControl className="mt10" label={__("Height", 'b-blocks')} labelPosition="edge" value={body.height} onChange={value => setAttributes({ body: { ...body, height: value } })} />
-            
-            <Background label={__("Background", "b-blocks")} value={body.bg} onChange={value => setAttributes({ body: { ...body, bg: value } })} />
-            
-            <BoxControl label={__("Padding", "b-blocks")} values={body.padding} onChange={value => setAttributes({ body: { ...body, padding: value } })} />
-            
-            <BorderBoxControl label={__("Border", "b-blocks")} value={body.border} onChange={value => setAttributes({ body: { ...body, border: value } })} />
-            
-            <BoxControl className="mt10" label={__("Border Radius", "b-blocks")} values={body.radius} onChange={value => setAttributes({ body: { ...body, radius: value } })} />
+            <UnitControl className="mt10" label={<Flex>Height <Device /></Flex>} labelPosition="edge" value={body?.[device]?.height} onChange={value => updateObj('body',value,device,'height')} />
 
-            <ShadowControl label={__("Shadow", "b-blocks")} value={body.shadow} onChange={value => setAttributes({ body: { ...body, shadow: value } })} /> 
+            <ColorControl label={__("Color", "draggable-content")} value={body?.color} onChange={value =>updateObj('body',value,'color')}/>
+
+            <Background label={__("Background", "draggable-content")} value={body.bg} onChange={value => updateObj('body', value, 'bg')} />
             
-            <Label className="mt10">{__("Initial Position", "b-blocks")}</Label>
-            <RangeControl className="mt3" label={__("Position X:")} value={container.position.x} min={0} max={100} onChange={value => setAttributes({ container: { ...container, position: { ...container.position, x: value } } })} />
+            <BoxControl label={<Flex>Padding <Device /></Flex>} values={body?.[device]?.padding} onChange={value => updateObj('body', value, device, 'padding')} />
             
-            <RangeControl label={__("Position Y:")} value={container.position.y} min={0} max={100} onChange={value => setAttributes({ container: { ...container, position: { ...container.position, y: value } } })} />
+            <BorderBoxControl label={__("Border", "draggable-content")} value={body.border} onChange={value => updateObj('body', value, 'border')} />
+            
+            <BoxControl className="mt10" label={__('Border Radius', 'draggable-content')} values={body?.radius} onChange={value => updateObj('body',value,'radius')} />
 
         </PanelBody>
 
-        <PanelBody className="bPlPanelBody" title={__("Badge", "b-blocks")} initialOpen={false}>
+        <PanelBody className="bPlPanelBody" title={__("Badge", "draggable-content")} initialOpen={false}>
             
-            <UnitControl label={__("Width", 'b-blocks')} labelPosition="edge" value={badge.width} onChange={value => setAttributes({ badge: { ...badge, width: value } })} />
+            <UnitControl label={<Flex>Width <Device /></Flex>} labelPosition="edge" value={badge?.[device]?.width} onChange={value => updateObj('badge',value,device,'width')} />
             
-            <UnitControl className="mt10" label={__("Height", 'b-blocks')} labelPosition="edge" value={badge.height} onChange={value => setAttributes({ badge: { ...badge, height: value } })} />
+            <UnitControl className="mt10" label={<Flex>Height <Device /></Flex>} labelPosition="edge" value={badge?.[device]?.height} onChange={value => updateObj('badge',value,device,'height')} />
             
-            <Background label={__("Background", "b-blocks")} value={badge.bg} onChange={value => setAttributes({ badge: { ...badge, bg: value } })} />
+            <ColorControl label={__("Color", "draggable-content")} value={badge?.color} onChange={value => setAttributes({ badge: { ...badge, color: value } })} />
 
-            <BoxControl label={__("Padding", "b-blocks")} values={badge.padding} onChange={value => setAttributes({ badge: { ...badge, padding: value } })} />
+            <Background label={__("Background", "draggable-content")} value={badge.bg} onChange={value => setAttributes({ badge: { ...badge, bg: value } })} />
+
+            <BoxControl label={<Flex>Padding <Device /></Flex>} values={badge?.[device]?.padding} onChange={value => updateObj('badge',value,device,'padding')} />
             
-            <BorderBoxControl label={__("Border", "b-blocks")} value={badge.border} onChange={value => setAttributes({ badge: { ...badge, border: value } })} />
+            <BorderBoxControl label={__("Border", "draggable-content")} value={badge.border} onChange={value => setAttributes({ badge: { ...badge, border: value } })} />
             
-            <BoxControl className="mt10" label={__("Border Radius", "b-blocks")} values={badge.radius} onChange={value => setAttributes({ badge: { ...badge, radius: value } })} />
+            <BoxControl className="mt10" label={__("Border Radius", "draggable-content")} values={badge?.radius} onChange={value => setAttributes({ badge: { ...badge, radius: value } })} />
             
-            {/* <ShadowControl label={__("Shadow", "b-blocks")} value={badge.shadow} onChange={value => setAttributes({ badge: { ...badge, shadow: value } })} /> */}
+            {/* <ShadowControl label={__("Shadow", "draggable-content")} value={badge.shadow} onChange={value => setAttributes({ badge: { ...badge, shadow: value } })} /> */}
         </PanelBody>
 
 
     </>
 }
-export default Style;
+export default withSelect((select) => {
+    const { getDeviceType } = select('core/editor');
+
+    return {
+        device: getDeviceType()?.toLowerCase(),
+    };
+})(Style);

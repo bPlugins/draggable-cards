@@ -1,0 +1,15 @@
+.DS_Store
+.git
+.github
+.gitignore
+.distignore
+.bpl-tools-ref
+.eslintrc.js
+node_modules
+audit.md
+audit-bn.md
+package-lock.json
+languages/draggable-content-js.pot
+phpcs.xml.dist
+*.zip
+dist

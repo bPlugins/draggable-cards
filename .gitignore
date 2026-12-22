@@ -1,2 +1,5 @@
 node_modules
-plugin-slug.zip
+draggable-content.zip
+languages/draggable-content-js.pot
+.DS_Store
+dist

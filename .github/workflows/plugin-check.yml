@@ -1,0 +1,94 @@
+name: Plugin Check
+
+# Runs on every push to main and every pull request into it. Nothing is released or uploaded here.
+# - phpcs: the PHP files against phpcs.xml.dist.
+# - check: builds the plugin with the bpl-tools version named in readme.txt and runs WordPress Plugin Check on the files
+#   that ship.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out draggable-content
+        uses: actions/checkout@v6
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      # Installed outside the plugin folder, so nothing is added to the plugin.
+      - name: Install PHPCS with the WordPress and PHPCompatibilityWP rules
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress wp-coding-standards/wpcs:^3.1 phpcompatibility/phpcompatibility-wp:^2.1
+
+      - name: PHPCS
+        run: $(composer global config bin-dir --absolute --quiet)/phpcs --standard=phpcs.xml.dist
+
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out draggable-content
+        uses: actions/checkout@v6
+        with:
+          path: draggable-content
+
+      - name: Find the bpl-tools version named in readme.txt
+        id: bpl
+        working-directory: draggable-content
+        run: |
+          ref=$(grep -o -m1 'bpl-tools/tree/v[0-9][0-9.]*' readme.txt | sed 's#.*/tree/##')
+          if [ -z "$ref" ]; then echo "::error::readme.txt names no bpl-tools version"; exit 1; fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Check out bpl-tools next to it
+        uses: actions/checkout@v6
+        with:
+          repository: bPlugins/bpl-tools
+          ref: ${{ steps.bpl.outputs.ref }}
+          path: bpl-tools
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      # Not npm ci: bpl-tools has no package-lock.json in its repo.
+      - name: Install bpl-tools packages
+        working-directory: bpl-tools
+        run: npm install --no-audit --no-fund
+
+      - name: Install draggable-content packages
+        working-directory: draggable-content
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint and build
+        working-directory: draggable-content
+        run: npm run lint && npm run build
+
+      - name: Copy the files that ship
+        run: |
+          mkdir -p dist
+          rsync -a --exclude-from=draggable-content/.distignore draggable-content/ dist/draggable-content/
+
+      - name: Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./dist/draggable-content
+          slug: draggable-content
