@@ -6,7 +6,7 @@
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Author: bPlugins
- * Author URI: https://bplugins.com
+ * Author URI: https://profiles.wordpress.org/bplugins/
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: draggable-cards

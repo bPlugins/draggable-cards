@@ -1,4 +1,5 @@
 const { resolve } = require('path');
+const textDomainPlugin = require('bpl-tools/i18n/babel-plugin-text-domain');
 
 // bpl-tools prints CSS for settings that this block doesn't have: video background, mask, transform, position, floating,
 // motion effects and scroll animation. Their calls become '' here, so none of that code is in the build.
@@ -29,11 +30,25 @@ const adaptBplTools = ({ types: t }) => ({
 	}
 });
 
+// Gives bpl-tools' strings this plugin's text domain. Its own plugin skips everything in node_modules, where bpl-tools is
+// installed here, so it gets the path without that folder.
+const addTextDomain = babel => {
+	const { CallExpression } = textDomainPlugin(babel).visitor;
+
+	return {
+		name: 'add-text-domain',
+		visitor: {
+			CallExpression(path, { opts, filename = '' }) {
+				CallExpression(path, { opts, filename: filename.replace(/[\\/]node_modules[\\/]bpl-tools[\\/]/, '/bpl-tools/') });
+			}
+		}
+	};
+};
+
 module.exports = {
 	presets: ['@wordpress/babel-preset-default'],
 	plugins: [
 		adaptBplTools,
-		// Gives bpl-tools' strings this plugin's text domain
-		['../bpl-tools/i18n/babel-plugin-text-domain', { domain: 'draggable-cards' }]
+		[addTextDomain, { domain: 'draggable-cards' }]
 	]
 };

@@ -1,7 +1,7 @@
-import { mobileBreakpoint, tabBreakpoint } from "../../../../bpl-tools/utils/data";
-import { getBackgroundCSS, getBorderBoxCSS, getBoxCSS, getMultiShadowCSS, isValidCSS } from "../../../../bpl-tools/utils/getCSS"
+import { mobileBreakpoint, tabBreakpoint } from "bpl-tools/utils/data";
+import { getBackgroundCSS, getBorderBoxCSS, getBoxCSS, getMultiShadowCSS, isValidCSS } from "bpl-tools/utils/getCSS"
 
-import generateCSS from "../../../../bpl-tools/Advanced/generateCSS";
+import generateCSS from "bpl-tools/Advanced/generateCSS";
 
 import { cleanCSSValues } from "../../utils/functions";
 

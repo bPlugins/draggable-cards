@@ -61,8 +61,13 @@ const plugins = defaultConfig.plugins.filter(p => {
 	return true;
 });
 
+// bpl-tools is installed from its source, so Babel has to compile it. Other packages, its own included, stay excluded.
+const exceptBplTools = /[\\/]node_modules[\\/](?!bpl-tools[\\/](?!node_modules[\\/]))/;
+const rules = defaultConfig.module.rules.map(rule => String(rule.exclude) === String(/node_modules/) ? { ...rule, exclude: exceptBplTools } : rule);
+
 module.exports = {
 	...defaultConfig,
+	module: { ...defaultConfig.module, rules },
 	plugins: [
 		...plugins,
 		new ESLintPlugin(),

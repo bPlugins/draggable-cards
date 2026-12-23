@@ -4,7 +4,7 @@ import Style from '../Common/Style';
 import DraggableBackend from './DraggableBackend';
 import Settings from './Settings/Settings';
 import { withDispatch } from '@wordpress/data';
-import { updateAttributes } from '../../../../bpl-tools/utils/functions';
+import { updateAttributes } from 'bpl-tools/utils/functions';
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, isSelected, selectBlock } = props;

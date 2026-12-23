@@ -1,6 +1,6 @@
 import { PanelBody, __experimentalUnitControl as UnitControl, __experimentalBorderBoxControl as BorderBoxControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { Background, BoxControl, Device, ColorControl } from "../../../../../../bpl-tools/Components";
+import { Background, BoxControl, Device, ColorControl } from "bpl-tools/Components";
 import { Flex } from "@wordpress/components";
 
 import { withSelect } from "../../../../utils/data";
