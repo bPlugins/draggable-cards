@@ -41,21 +41,12 @@ The Draggable Content Block is a specialized WordPress gutenberg block that intr
 #### - Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 
-### ⭐ Check out our other WordPress Plugins-
+### Our other plugins on WordPress.org
 
-🔥 **[B Blocks](https://bblockswp.com)** – A collection of blocks for the WordPress block editor.
-
-🔥 **[Html5 Audio Player](https://bplugins.com/products/html5-audio-player)** – Best audio player plugin for WordPress.
-
-🔥 **[Html5 Video Player](https://bplugins.com/products/html5-video-player)** – Best video player plugin for WordPress.
-
-🔥 **[PDF Poster](https://bplugins.com/products/pdf-poster)** – A fully-featured PDF Viewer Plugin for WordPress.
-
-🔥 **[Document Embedder](https://bplugins.com/products/document-embedder)** – Best WordPress Document Embedder Plugin.
-
-🔥 **[3D Viewer](https://bplugins.com/products/3d-viewer)** – Display interactive 3D models on the webs.
-
-🔥 **[Advanced Post Block](https://bplugins.com/products/advanced-post-block)** – Best Post Display Plugin for WordPress.
+- [HTML5 Video Player](https://wordpress.org/plugins/html5-video-player/): embed videos in your posts and pages.
+- [PDF Poster](https://wordpress.org/plugins/pdf-poster/): show PDF files inside a page.
+- [Document Embedder](https://wordpress.org/plugins/document-emberdder/): show documents on your site.
+- [3D Viewer](https://wordpress.org/plugins/3d-viewer/): display interactive 3D models.
 
 
 == Installation ==
@@ -111,11 +102,11 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 
 Versions 1.0.0 and 1.0.1 were released before this repository was used for releases and have no matching commit in it. Version 1.1.0 and later are tagged there.
 
-To build it yourself, with Node.js 18 or later:
+To build it yourself, with Node.js 22:
 
-1. Download or clone both repositories above, using the named version of `bpl-tools`, and put the `draggable-cards` and `bpl-tools` folders side by side in the same parent folder.
-2. In `bpl-tools`, run `npm install`.
-3. In `draggable-cards`, run `npm install`, then `npm run build`.
+1. Download or clone the plugin source code above.
+2. In its folder, run `npm ci`. This also installs the shared components and the libraries below, in the exact versions listed in `package-lock.json`.
+3. Run `npm run build`.
 4. The compiled files are written to `build`.
 
 = Libraries bundled into the build =

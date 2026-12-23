@@ -1,5 +1,5 @@
 import { PanelBody } from "@wordpress/components";
-import { Label } from "../../../../../../bpl-tools/Components";
+import { Label } from "bpl-tools/Components";
 import { __ } from "@wordpress/i18n";
 import { RangeControl } from "@wordpress/components";
 

@@ -31,7 +31,7 @@ msgstr ""
 
 #. Author URI of the plugin
 #: draggable-content.php
-msgid "https://bplugins.com"
+msgid "https://profiles.wordpress.org/bplugins/"
 msgstr ""
 
 #: build/render.php:28

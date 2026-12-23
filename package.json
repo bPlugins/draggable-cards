@@ -37,7 +37,9 @@
 		"@wordpress/dom": "^4.57.0",
 		"@wordpress/i18n": "^5.5.0",
 		"@wordpress/scripts": "^27.9.0",
+		"bpl-tools": "https://codeload.github.com/bPlugins/bpl-tools/tar.gz/refs/tags/v3.1.2",
 		"eslint-webpack-plugin": "^4.2.0",
+		"immer": "11.2.26",
 		"postcss": "^8.5.35",
 		"webpack": "^5.114.2"
 	}

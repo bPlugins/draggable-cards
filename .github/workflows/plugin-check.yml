@@ -2,7 +2,7 @@ name: Plugin Check
 
 # Runs on every push to main and every pull request into it. Nothing is released or uploaded here.
 # - phpcs: the PHP files against phpcs.xml.dist.
-# - check: builds the plugin with the bpl-tools version named in readme.txt and runs WordPress Plugin Check on the files
+# - check: builds the plugin and runs WordPress Plugin Check on the files
 #   that ship.
 on:
   push:
@@ -49,31 +49,12 @@ jobs:
         with:
           path: draggable-content
 
-      - name: Find the bpl-tools version named in readme.txt
-        id: bpl
-        working-directory: draggable-content
-        run: |
-          ref=$(grep -o -m1 'bpl-tools/tree/v[0-9][0-9.]*' readme.txt | sed 's#.*/tree/##')
-          if [ -z "$ref" ]; then echo "::error::readme.txt names no bpl-tools version"; exit 1; fi
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-
-      - name: Check out bpl-tools next to it
-        uses: actions/checkout@v6
-        with:
-          repository: bPlugins/bpl-tools
-          ref: ${{ steps.bpl.outputs.ref }}
-          path: bpl-tools
-
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 22
 
-      # Not npm ci: bpl-tools has no package-lock.json in its repo.
-      - name: Install bpl-tools packages
-        working-directory: bpl-tools
-        run: npm install --no-audit --no-fund
-
+      # bpl-tools and Immer are packages too, locked in package-lock.json.
       - name: Install draggable-content packages
         working-directory: draggable-content
         run: npm ci --no-audit --no-fund
@@ -81,6 +62,16 @@ jobs:
       - name: Lint and build
         working-directory: draggable-content
         run: npm run lint && npm run build
+
+      # The build folder in the repository must be the one that ships.
+      - name: Check that the committed build is up to date
+        working-directory: draggable-content
+        run: |
+          if [ -n "$(git status --porcelain -- build)" ]; then
+            git status --porcelain -- build
+            echo "::error::The committed build folder differs from a fresh build. Run npm ci and npm run build, and commit build."
+            exit 1
+          fi
 
       - name: Copy the files that ship
         run: |
