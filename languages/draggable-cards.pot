@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Draggable Content 1.1.0\n"
+"Project-Id-Version: Draggable Content – Floating Card Visitors Can Move 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/draggable-cards\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T06:51:53+00:00\n"
+"POT-Creation-Date: 2026-12-23T08:37:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: draggable-cards\n"
 
 #. Plugin Name of the plugin
 #: draggable-content.php
-msgid "Draggable Content"
+msgid "Draggable Content – Floating Card Visitors Can Move"
 msgstr ""
 
 #. Description of the plugin

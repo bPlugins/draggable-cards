@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Draggable Content
+ * Plugin Name: Draggable Content – Floating Card Visitors Can Move
  * Description: A block for displaying a draggable content.
  * Version: 1.1.0
  * Requires at least: 6.7

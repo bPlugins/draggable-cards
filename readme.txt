@@ -1,7 +1,7 @@
-=== Draggable Content ===
+=== Draggable Content – Floating Card Visitors Can Move ===
 Contributors:		bplugins, muradwahid
 Donate link:		https://gum.co/wpdonate/
-Tags:			block, draggable, content builder, layout manager, movable content
+Tags:			draggable, drag and drop, floating, card, gutenberg block
 Requires at least: 6.7
 Tested up to: 7.2
 Stable tag: 1.1.0
@@ -9,88 +9,121 @@ Requires PHP: 7.4
 License:		GPLv3 or later
 License URI:		https://www.gnu.org/licenses/gpl-3.0.html
 
-Embed draggable cards with any content: text, images, videos or links.
+Add a floating card that visitors can drag around the page. Fill it with text, images, videos, links or shortcodes.
 
 == Description ==
 
-**Revolutionize Content Creation with Draggable Content Blocks**
+**Draggable Content adds a floating, draggable card to the WordPress block editor.** Use it for an announcement, an offer, opening hours or a short video. The card stays on screen while people scroll, and they can drag it aside when it covers something they want to read.
 
-The Draggable Content Block is a specialized WordPress gutenberg block that introduces a single, powerful feature: a card that you and your visitors can drag around the page. The card has a badge and a content area. Drag it in the editor to choose where it starts; visitors can then move it out of their way on your site.
+Each card has two parts: a badge at the top and a content area below it. You drag the card to its starting place in the editor, and visitors can move it from there.
 
+= What you can use a draggable card for =
 
-### Key features include:
-- Drag the card in the editor to set its starting position, or type the position in the block settings
-- Visitors can drag the card with a mouse, or by its badge on touch screens. Their position is not saved, so the card starts from your position on every page load
-- With the keyboard, move to the card with Tab and use the arrow keys
-- Links and buttons inside the card stay clickable
-- Customizable content blocks that can contain text, images, videos or other media
-- Block settings to control appearance and behavior
-- Compatible with all modern browsers
+* **Announcements:** share news, an event or a change in opening hours.
+* **Offers:** show a discount with a link or button to the right page.
+* **Videos:** keep a short video in view while visitors read.
+* **Tips and help:** place a hint or a contact link next to your content.
 
-= How to use Draggable Content =
-- First, install the Draggable Content plugin from the WordPress dashboard.
-- Add the Draggable Content from the block category called "widgets" in the Gutenberg editor.
-- You can change block settings from the right-side settings sidebar.
-- Enjoy!
+= Features =
 
-* For installation help click on Installation Tab
+* **Drag and drop placement:** drag the card in the editor, or set its horizontal and vertical position with sliders.
+* **Works with mouse, touch and keyboard:** visitors drag the card with a mouse, drag its badge on a touch screen, or move it with the arrow keys.
+* **Any content:** add text, images, videos, audio, galleries, links and shortcodes.
+* **Clickable links and buttons:** they keep working inside the card.
+* **Stays on the screen:** a card placed on a wide screen is moved back into view on a phone.
+* **Your own design:** set the colors, background, border and rounded corners of the badge and the content area.
+* **Responsive settings:** choose a different width, height and padding for desktop, tablet and mobile.
+* **Several cards on one page:** each card has its own content, position and style.
+* **Readable without JavaScript:** the content is still shown, but the card can't be moved.
 
+= How to add a draggable card =
 
-### User Feedback
+1. Open a page or post in the block editor.
+2. Click the **+** button, search for **Draggable Content** and add the block.
+3. Write your badge and body content in the **General** tab of the block settings.
+4. Drag the card to its starting position.
+5. Change the look in the **Style** tab, then publish the page.
 
-#### - Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
+= Privacy =
 
+The plugin doesn't collect data, set cookies or connect to outside services. Content that you add yourself, such as an embedded video, may load from another website.
 
-### Our other plugins on WordPress.org
+= Help and feedback =
 
-- [HTML5 Video Player](https://wordpress.org/plugins/html5-video-player/): embed videos in your posts and pages.
-- [PDF Poster](https://wordpress.org/plugins/pdf-poster/): show PDF files inside a page.
-- [Document Embedder](https://wordpress.org/plugins/document-emberdder/): show documents on your site.
-- [3D Viewer](https://wordpress.org/plugins/3d-viewer/): display interactive 3D models.
+Do you have a question or an idea for a new feature? Post it in the [support forum](https://wordpress.org/support/plugin/draggable-cards/).
+
+= Our other plugins on WordPress.org =
+
+* [HTML5 Video Player](https://wordpress.org/plugins/html5-video-player/): embed videos in your posts and pages.
+* [PDF Poster](https://wordpress.org/plugins/pdf-poster/): show PDF files inside a page.
+* [Document Embedder](https://wordpress.org/plugins/document-emberdder/): show documents on your site.
+* [3D Viewer](https://wordpress.org/plugins/3d-viewer/): display interactive 3D models.
 
 
 == Installation ==
 
-### From Gutenberg Editor:
-1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **Draggable Content**
-3. Click on the **Draggable Content** to add the block
+= From your WordPress dashboard =
 
-### Download & Upload:
-1. Download the **Draggable Content** plugin (*.zip file*)
-2. In your admin area, go to the Plugins menu and click on **Add New**
-3. Click on **Upload Plugin** and choose the **`draggable-cards.zip`** file and click on **Install Now**
-4. Activate the plugin and Enjoy!
+1. Go to **Plugins > Add New** and search for **Draggable Content**.
+2. Click **Install Now**, then **Activate**.
+3. Open a page in the block editor and add the **Draggable Content** block.
 
-### Manually:
-1. Download and upload the **Draggable Content** plugin to the **`/wp-content/plugins/`** directory
-2. Activate the plugin through the Plugins menu in WordPress
+= Upload the zip file =
+
+1. Download the plugin's zip file from WordPress.org.
+2. Go to **Plugins > Add New > Upload Plugin** and choose the zip file.
+3. Click **Install Now**, then activate the plugin.
+
+= With FTP =
+
+1. Unzip the file and upload the `draggable-cards` folder to `/wp-content/plugins/`.
+2. Activate **Draggable Content** on the **Plugins** screen.
 
 
 == Frequently Asked Questions ==
 
-= Does it work with any WordPress theme? =
+= How do I add a draggable card to a WordPress page? =
 
-Yes, it will work with any standard WordPress theme.
+Edit the page in the block editor, add the **Draggable Content** block and drag the card where you want it to start. Its content and design are in the block settings on the right.
 
-= Can I change block settings? =
+= Can visitors drag the card on a phone or tablet? =
 
-Yes, you can change block settings from the Gutenberg block editor's right sidebar.
+Yes. On touch screens they drag the card by its badge, so they can still scroll the page from the rest of the card.
 
-= How many times can I reuse a block? =
+= Is the visitor's position saved? =
 
-You can use unlimited times as you want.
+No. The card starts from the position you chose each time the page loads.
 
-= Where can I get support? =
+= Can I show the card on every page? =
 
-You can post your questions on the [support forum here](https://wordpress.org/support/plugin/draggable-cards/)
+Yes. With a block theme, add the block to a template or template part in the Site Editor, for example the footer. With a classic theme, add it to a widget area that appears on every page.
+
+= Can visitors close the card? =
+
+No. They can move it out of the way, but there is no close button.
+
+= Can I use more than one card on a page? =
+
+Yes. Add the block as many times as you need.
+
+= Can I add videos and shortcodes? =
+
+Yes. Use **Add Media** for videos, audio and galleries, or type a shortcode in the card's content.
+
+= Can the card be moved with the keyboard? =
+
+Yes. Press Tab until the card is selected, then use the arrow keys.
+
+= Does it work with my theme? =
+
+It works with block themes and classic themes. You need WordPress 6.7 or later and the block editor.
 
 
 == Screenshots ==
 
-1. Add Draggable Content
-2. Gutenberg Settings
-3. Preview
+1. Add the Draggable Content block and drag the card to its starting position.
+2. Set the size, colors, background, padding and border of the card and its badge.
+3. Visitors can move the draggable cards on your site.
 
 
 == Source Code ==
