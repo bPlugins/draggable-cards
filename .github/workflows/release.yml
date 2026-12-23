@@ -41,7 +41,7 @@ jobs:
             exit 1
           fi
           # The readme must send reviewers to the source of this exact version.
-          if ! grep -qF "bPlugins/draggable-content/tree/$TAG)" readme.txt; then
+          if ! grep -qF "bPlugins/draggable-cards/tree/$TAG)" readme.txt; then
             echo "::error::The Source Code section of readme.txt does not link to tag $TAG"
             exit 1
           fi

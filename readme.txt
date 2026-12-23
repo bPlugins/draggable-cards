@@ -106,23 +106,23 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
 
-* **Plugin source code:** [github.com/bPlugins/draggable-content](https://github.com/bPlugins/draggable-content), version [1.1.0](https://github.com/bPlugins/draggable-content/tree/1.1.0)
+* **Plugin source code:** [github.com/bPlugins/draggable-cards](https://github.com/bPlugins/draggable-cards), version [1.1.0](https://github.com/bPlugins/draggable-cards/tree/1.1.0)
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
 
 Versions 1.0.0 and 1.0.1 were released before this repository was used for releases and have no matching commit in it. Version 1.1.0 and later are tagged there.
 
 To build it yourself, with Node.js 18 or later:
 
-1. Download or clone both repositories above, using the named version of `bpl-tools`, and put the `draggable-content` and `bpl-tools` folders side by side in the same parent folder.
+1. Download or clone both repositories above, using the named version of `bpl-tools`, and put the `draggable-cards` and `bpl-tools` folders side by side in the same parent folder.
 2. In `bpl-tools`, run `npm install`.
-3. In `draggable-content`, run `npm install`, then `npm run build`.
+3. In `draggable-cards`, run `npm install`, then `npm run build`.
 4. The compiled files are written to `build`.
 
 = Libraries bundled into the build =
 
 This is compiled into the JavaScript in `build`. Its readable source is in `node_modules` after the steps above.
 
-* **Immer 11.2.16:** Updates nested block settings. MIT. https://github.com/immerjs/immer
+* **Immer 11.2.26:** Updates nested block settings. MIT. https://github.com/immerjs/immer
 
 
 == Changelog ==
