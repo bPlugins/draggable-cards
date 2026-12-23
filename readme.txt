@@ -1,4 +1,4 @@
-=== Draggable Content - Embed draggable cards with any content ===
+=== Draggable Content ===
 Contributors:		bplugins, muradwahid
 Donate link:		https://gum.co/wpdonate/
 Tags:			block, draggable, content builder, layout manager, movable content
@@ -9,7 +9,7 @@ Requires PHP: 7.4
 License:		GPLv3 or later
 License URI:		https://www.gnu.org/licenses/gpl-3.0.html
 
-Revolutionize Content Creation with Draggable Content Blocks.
+Embed draggable cards with any content: text, images, videos or links.
 
 == Description ==
 
@@ -21,6 +21,7 @@ The Draggable Content Block is a specialized WordPress gutenberg block that intr
 ### Key features include:
 - Drag the card in the editor to set its starting position, or type the position in the block settings
 - Visitors can drag the card with a mouse, or by its badge on touch screens. Their position is not saved, so the card starts from your position on every page load
+- With the keyboard, move to the card with Tab and use the arrow keys
 - Links and buttons inside the card stay clickable
 - Customizable content blocks that can contain text, images, videos or other media
 - Block settings to control appearance and behavior
@@ -40,12 +41,9 @@ The Draggable Content Block is a specialized WordPress gutenberg block that intr
 #### - Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 
-### ⭐ Check out the Parent Plugin of this plugin-
-
-🔥 **[B Blocks](https://bblockswp.com)** – Best gutenberg blocks collections for WordPress.
-
-
 ### ⭐ Check out our other WordPress Plugins-
+
+🔥 **[B Blocks](https://bblockswp.com)** – A collection of blocks for the WordPress block editor.
 
 🔥 **[Html5 Audio Player](https://bplugins.com/products/html5-audio-player)** – Best audio player plugin for WordPress.
 
@@ -70,7 +68,7 @@ The Draggable Content Block is a specialized WordPress gutenberg block that intr
 ### Download & Upload:
 1. Download the **Draggable Content** plugin (*.zip file*)
 2. In your admin area, go to the Plugins menu and click on **Add New**
-3. Click on **Upload Plugin** and choose the **`draggable-content.zip`** file and click on **Install Now**
+3. Click on **Upload Plugin** and choose the **`draggable-cards.zip`** file and click on **Install Now**
 4. Activate the plugin and Enjoy!
 
 ### Manually:
@@ -94,7 +92,7 @@ You can use unlimited times as you want.
 
 = Where can I get support? =
 
-You can post your questions on the [support forum here](https://wordpress.org/support/plugin/draggable-content/)
+You can post your questions on the [support forum here](https://wordpress.org/support/plugin/draggable-cards/)
 
 
 == Screenshots ==
@@ -110,6 +108,8 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 
 * **Plugin source code:** [github.com/bPlugins/draggable-content](https://github.com/bPlugins/draggable-content), version [1.1.0](https://github.com/bPlugins/draggable-content/tree/1.1.0)
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
+
+Versions 1.0.0 and 1.0.1 were released before this repository was used for releases and have no matching commit in it. Version 1.1.0 and later are tagged there.
 
 To build it yourself, with Node.js 18 or later:
 
@@ -133,6 +133,11 @@ This is compiled into the JavaScript in `build`. Its readable source is in `node
 * Fixed the badge padding on mobile
 * Fixed videos, audio and galleries added with Add Media not showing on the site. Other shortcodes inside a card now run too
 * Card content and style values are now sanitized before they are shown
+* Fixed the Site Editor and the Widgets screen crashing when the card was added
+* Fixed an error on the page when a saved setting had the wrong type
+* The card now always starts inside the screen, also on phones
+* The card can be moved with the arrow keys, and its content is shown when JavaScript is off
+* The text domain is now `draggable-cards`
 * Replaced the default content with neutral sample text
 * Requires WordPress 6.7 and PHP 7.4 or later
 

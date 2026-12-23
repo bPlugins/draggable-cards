@@ -8,7 +8,7 @@ import { cleanCSSValues } from "../../utils/functions";
 
 
 const Style = ({ attributes, id, isBackend=false }) => {
-	const { body,badge, advanced } = attributes;
+	const { body, badge, advanced } = cleanCSSValues(attributes);
 	const mainSl = `#${id}`;
 	const container = `${mainSl} .drgable-container`;
 	const cardSl = `${container} .drgable-card`;
@@ -65,7 +65,7 @@ const Style = ({ attributes, id, isBackend=false }) => {
 			}
 		}
 
-		${generateCSS(id, { ...cleanCSSValues(advanced), css: '' }, isBackend)}
+		${generateCSS(id, { ...advanced, css: '' }, isBackend)}
 
 	`}} />;
 }

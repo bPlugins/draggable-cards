@@ -11,12 +11,18 @@ const settingsHosts = ':where(.bPlTabPanel,.bPlDropdownPopover,.bPlCustomPopover
 const isCanvasOverride = selector => /^(\.edit-post-visual-editor|\.block-editor-block-list__block\[|\.wp-block\[)/.test(selector);
 const isUnprefixed = selector => /^\.((gap|mt|mb|ml|mr)\d+$|panel-custom-color-control-container|components-button\.has-icon \.dashicon)/.test(selector);
 
-const scopeEditorCSS = css => {
+// Rules of bpl-tools parts that this block doesn't use: their classes are nowhere in the editor script. Classes that
+// WordPress prints itself are never in it, so they don't count. The block icon color would restyle other blocks' icons.
+const isCoreClass = name => /^(components|block-editor|dashicons?|css|is|has|wp|edit-post)(-|$)/.test(name);
+const isUnused = (selector, script) => /svg\.bPlBlockIcon/.test(selector) ||
+	[...selector.matchAll(/\.(-?[a-z_][\w-]*)/gi)].some(([, name]) => !isCoreClass(name) && !new RegExp(`(^|[^\\w-])${name}(?![\\w-])`).test(script));
+
+const scopeEditorCSS = (css, script) => {
 	const root = postcss.parse(css);
 
 	root.walkRules(rule => {
 		const selectors = rule.selectors
-			.filter(selector => !isCanvasOverride(selector))
+			.filter(selector => !isCanvasOverride(selector) && !isUnused(selector, script))
 			.map(selector => isUnprefixed(selector) ? `${settingsHosts} ${selector}` : selector);
 
 		if (selectors.length) {
@@ -24,6 +30,10 @@ const scopeEditorCSS = css => {
 		} else {
 			rule.remove();
 		}
+	});
+
+	root.walkAtRules('media', rule => {
+		if (!rule.nodes.length) rule.remove();
 	});
 
 	return root.toString();
@@ -35,8 +45,9 @@ class ScopeEditorCSSPlugin {
 
 		compiler.hooks.thisCompilation.tap('ScopeEditorCSSPlugin', compilation => {
 			compilation.hooks.processAssets.tap({ name: 'ScopeEditorCSSPlugin', stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONS }, assets => {
-				if (assets['index.css']) {
-					compilation.updateAsset('index.css', source => new sources.RawSource(scopeEditorCSS(source.source().toString())));
+				if (assets['index.css'] && assets['index.js']) {
+					const script = assets['index.js'].source().toString();
+					compilation.updateAsset('index.css', source => new sources.RawSource(scopeEditorCSS(source.source().toString(), script)));
 				}
 			});
 		});
@@ -58,5 +69,8 @@ module.exports = {
 		new ScopeEditorCSSPlugin(),
 		new NormalModuleReplacementPlugin(/^\.\/CustomCSS$/, resolve(__dirname, 'src/utils/NoCustomCSS.js'))
 	],
-	optimization: {}
+	optimization: {
+		// Keeps the translators' comments, which `npm run i18n` reads from the build
+		minimizer: defaultConfig.optimization.minimizer
+	}
 };

@@ -11,11 +11,10 @@
     "card",
     "draggable"
   ],
-  "textdomain": "draggable-content",
+  "textdomain": "draggable-cards",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "container": {
       "type": "object",
@@ -213,10 +212,6 @@
                 "size": "",
                 "customSize": "0px"
               }
-            },
-            "video": {
-              "url": "",
-              "loop": false
             },
             "transition": 0.3
           }

@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		createRoot(draggableEl).render(<>
 			<Style attributes={attributes} id={draggableEl.id} />
-			<Draggable attributes={attributes} />
+			<Draggable attributes={attributes} label={draggableEl.dataset.label} />
 		</>);
 
 		draggableEl?.removeAttribute('data-attributes');

@@ -22,7 +22,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="draggable-content"/>
+				<element value="draggable-cards"/>
 			</property>
 		</properties>
 	</rule>

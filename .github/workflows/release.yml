@@ -80,29 +80,29 @@ jobs:
         working-directory: draggable-content
         run: npm run lint && npm run build
 
-      # Ships everything except what .distignore lists, inside a draggable-content folder.
+      # Ships everything except what .distignore lists, inside a draggable-cards folder.
       - name: Make the zip
         run: |
           (cd draggable-content && npm run plugin-zip)
           mkdir -p dist
-          mv draggable-content/draggable-content.zip "dist/draggable-content-$TAG.zip"
-          unzip -q "dist/draggable-content-$TAG.zip" -d dist
-          test -f dist/draggable-content/draggable-content.php
-          echo "Files in zip: $(unzip -l "dist/draggable-content-$TAG.zip" | tail -1)"
+          mv draggable-content/draggable-cards.zip "dist/draggable-cards-$TAG.zip"
+          unzip -q "dist/draggable-cards-$TAG.zip" -d dist
+          test -f dist/draggable-cards/draggable-content.php
+          echo "Files in zip: $(unzip -l "dist/draggable-cards-$TAG.zip" | tail -1)"
 
       # Reports only: its findings show on this run, and never stop the release. plugin-check.yml does fail on errors.
       - name: Plugin Check
         uses: wordpress/plugin-check-action@v1
         continue-on-error: true
         with:
-          build-dir: ./dist/draggable-content
-          slug: draggable-content
+          build-dir: ./dist/draggable-cards
+          slug: draggable-cards
 
       - name: Keep the zip on this run
         uses: actions/upload-artifact@v6
         with:
-          name: draggable-content-${{ env.TAG }}
-          path: dist/draggable-content-${{ env.TAG }}.zip
+          name: draggable-cards-${{ env.TAG }}
+          path: dist/draggable-cards-${{ env.TAG }}.zip
 
       - name: Attach the zip to the GitHub Release
         working-directory: dist
@@ -111,7 +111,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "draggable-content-$TAG.zip" --clobber
+            gh release upload "$TAG" "draggable-cards-$TAG.zip" --clobber
           else
-            gh release create "$TAG" "draggable-content-$TAG.zip" --title "Draggable Content $TAG" --notes "Release zip for Draggable Content $TAG, built from tag $TAG."
+            gh release create "$TAG" "draggable-cards-$TAG.zip" --title "Draggable Content $TAG" --notes "Release zip for Draggable Content $TAG, built from tag $TAG."
           fi

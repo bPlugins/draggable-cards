@@ -1,11 +1,11 @@
 import { useDrag } from '../hooks/useDragg';
 
-const Draggable = ({ attributes }) => {
+const Draggable = ({ attributes, label }) => {
 	const { body, badge, container } = attributes;
-	const { position, isDragging, dragProps } = useDrag({ savedPosition: container.position });
+	const { position, isDragging, dragProps, keyProps } = useDrag({ savedPosition: container.position });
 
 	return <>
-		<div {...dragProps} className="drgable-container" style={{ top: position.y + "%", left: position.x + "%", transition: isDragging ? 'none' : 'all 0.3s ease', position: 'fixed' }}>
+		<div {...dragProps} {...keyProps} role="group" aria-label={label} className="drgable-container" style={{ top: position.y + "%", left: position.x + "%", transition: isDragging ? 'none' : 'all 0.3s ease', position: 'fixed' }}>
 			
 			<div className="drgable-card">
 

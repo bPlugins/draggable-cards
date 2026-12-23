@@ -85,10 +85,10 @@ jobs:
       - name: Copy the files that ship
         run: |
           mkdir -p dist
-          rsync -a --exclude-from=draggable-content/.distignore draggable-content/ dist/draggable-content/
+          rsync -a --exclude-from=draggable-content/.distignore draggable-content/ dist/draggable-cards/
 
       - name: Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: ./dist/draggable-content
-          slug: draggable-content
+          build-dir: ./dist/draggable-cards
+          slug: draggable-cards
