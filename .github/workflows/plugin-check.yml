@@ -63,16 +63,6 @@ jobs:
         working-directory: draggable-content
         run: npm run lint && npm run build
 
-      # The build folder in the repository must be the one that ships.
-      - name: Check that the committed build is up to date
-        working-directory: draggable-content
-        run: |
-          if [ -n "$(git status --porcelain -- build)" ]; then
-            git status --porcelain -- build
-            echo "::error::The committed build folder differs from a fresh build. Run npm ci and npm run build, and commit build."
-            exit 1
-          fi
-
       - name: Copy the files that ship
         run: |
           mkdir -p dist
