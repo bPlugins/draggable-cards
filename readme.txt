@@ -128,8 +128,10 @@ This is compiled into the JavaScript in `build`. Its readable source is in `node
 * Fixed an error on the page when a saved setting had the wrong type
 * The card now always starts inside the screen, also on phones
 * The card can be moved with the arrow keys, and its content is shown when JavaScript is off
+* One card with broken data no longer stops the other cards on the page
 * The text domain is now `draggable-cards`
-* Replaced the default content with neutral sample text
+* Replaced the default content with neutral sample text. Cards whose badge or body text was never edited show the new text after the update
+* Removed the Custom CSS and Animation options. Custom CSS saved in a card is no longer applied, so move it to your theme's Additional CSS
 * Requires WordPress 6.7 and PHP 7.4 or later
 
 = 1.0.1 - 13 Oct 25 =

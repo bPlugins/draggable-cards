@@ -15,7 +15,7 @@
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-class DRGABLPlugin{
+class DRGABL{
 	function __construct(){
 		add_action( 'init', [ $this, 'onInit' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueClassicEditor' ] );
@@ -28,10 +28,12 @@ class DRGABLPlugin{
 		wp_set_script_translations( 'b-blocks-draggable-editor-script', 'draggable-cards', plugin_dir_path( __FILE__ ) . 'languages' );
 	}
 
-	// The badge and body are edited in the classic editor. The post editor loads it, the Site Editor doesn't.
+	// The badge and body are edited in the classic editor. WordPress loads it in the post editor, but not on these screens.
 	function enqueueClassicEditor(){
-		wp_enqueue_editor();
+		if ( in_array( $GLOBALS['pagenow'] ?? '', [ 'site-editor.php', 'widgets.php' ], true ) ) {
+			wp_enqueue_editor();
+		}
 	}
 
 }
-new DRGABLPlugin();
+new DRGABL();

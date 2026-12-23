@@ -20,7 +20,7 @@ const Style = ({ attributes, id, isBackend=false }) => {
 		${bodySl}{
 			${isValidCSS("width",body?.desktop?.width)}
 			${isValidCSS("height", body?.desktop?.height)}
-			box-shadow:${getMultiShadowCSS(body.shadow)};
+			${isValidCSS('box-shadow', getMultiShadowCSS(body.shadow))}
 			${getBackgroundCSS(body.bg)}
 			${isValidCSS("padding", getBoxCSS(body?.desktop?.padding))}
 			${isValidCSS('color', body?.color)}
